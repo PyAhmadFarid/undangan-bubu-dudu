@@ -973,22 +973,22 @@ body.locked .invite-main {
   gap: 0.38rem;
   text-decoration: none;
   color: var(--sage-deep);
-  background: rgba(255, 252, 246, 0.88);
-  border: 1px solid rgba(127, 150, 117, 0.32);
-  padding: 0.62rem 1.05rem 0.52rem;
-  border-radius: 999px;
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0;
   margin-top: 1.35rem;
   z-index: 6;
-  box-shadow: 0 8px 20px rgba(72, 56, 38, 0.07);
+  box-shadow: none;
   animation: cueFloat 2.8s ease-in-out infinite;
 }
 
 .scroll-cue-label {
   font-size: 0.58rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink);
+  text-shadow: 0 1px 6px rgba(255, 252, 246, 0.95);
 }
 
 /* Tactile gliding capsule dot (pure GPU transform) */
