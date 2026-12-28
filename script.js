@@ -2,23 +2,23 @@
    KONFIGURASI UNDANGAN (Silakan ubah data di bawah sesuai kebutuhan Anda)
    ===================================================================== */
 const CONFIG = {
-  monogram: "B & D",
-  brideShort: "Bubu",
-  brideFull: "Bubu",
-  brideInitial: "B",
+  monogram: "S & F",
+  brideShort: "Silvia",
+  brideFull: "Silvia Setia Ningrum",
+  brideInitial: "S",
   brideFather: "Bpk. Hendra Kusuma",
   brideMother: "Ibu Ratna Dewi",
-  brideHandle: "@bubu",
-  brideIg: "https://instagram.com/bubu",
+  brideHandle: "@viasn_",
+  brideIg: "https://instagram.com/viasn_",
   bridePhoto: "assets-web/bride-jawa.webp",
 
-  groomShort: "Dudu",
-  groomFull: "Dudu",
-  groomInitial: "D",
+  groomShort: "Farid",
+  groomFull: "Ahmad Farid",
+  groomInitial: "F",
   groomFather: "Bpk. Agus Santoso",
   groomMother: "Ibu Siti Aminah",
-  groomHandle: "@dudu",
-  groomIg: "https://instagram.com/dudu",
+  groomHandle: "@a_farid_____________",
+  groomIg: "https://instagram.com/a_farid_____________",
   groomPhoto: "assets-web/groom-jawa.webp",
 
   // Target tanggal untuk hitung mundur (format ISO dengan zona WIB +07:00)
@@ -53,9 +53,9 @@ const CONFIG = {
   ],
 
   gifts: [
-    { bank: "BCA", number: "7840 1928 3310", holder: "a.n. Bubu", label: "Salin Rekening" },
-    { bank: "Bank Mandiri", number: "1310 0092 8471 2", holder: "a.n. Dudu", label: "Salin Rekening" },
-    { bank: "Alamat Kado Fisik", number: "Jl. Ciumbuleuit No. 88, Bandung 40142", holder: "Penerima: Bubu / Dudu (0812-3456-7890)", label: "Salin Alamat" },
+    { bank: "BCA", number: "7840 1928 3310", holder: "a.n. Silvia Setia Ningrum", label: "Salin Rekening" },
+    { bank: "Bank Mandiri", number: "1310 0092 8471 2", holder: "a.n. Ahmad Farid", label: "Salin Rekening" },
+    { bank: "Alamat Kado Fisik", number: "Jl. Ciumbuleuit No. 88, Bandung 40142", holder: "Penerima: Silvia / Farid (0812-3456-7890)", label: "Salin Alamat" },
   ],
 };
 
@@ -846,7 +846,7 @@ function initModalsAndToggles() {
    ===================================================================== */
 const SEED_WISHES = [
   { name: "Dina & Fajar", status: "Hadir", guests: 2, wish: "Barakallahu lakuma! Semoga menjadi keluarga sakinah, mawaddah, warahmah selamanya.", ts: "2 jam lalu" },
-  { name: "Bpk. Ridwan & Keluarga", status: "Hadir", guests: 2, wish: "Selamat menempuh hidup baru untuk Bubu & Dudu. InsyaAllah kami hadir di hari bahagia.", ts: "Kemarin" },
+  { name: "Bpk. Ridwan & Keluarga", status: "Hadir", guests: 2, wish: "Selamat menempuh hidup baru untuk Silvia & Farid. InsyaAllah kami hadir di hari bahagia.", ts: "Kemarin" },
   { name: "Tania Saraswati", status: "Masih Ragu", guests: 1, wish: "Cantik banget undangannya! Semoga lancar sampai hari H ya, nanti aku kabari lagi.", ts: "2 hari lalu" },
 ];
 
