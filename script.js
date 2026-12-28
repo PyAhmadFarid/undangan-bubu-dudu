@@ -10,7 +10,7 @@ const CONFIG = {
   brideMother: "Ibu Ratna Dewi",
   brideHandle: "@bubu",
   brideIg: "https://instagram.com/bubu",
-  bridePhoto: "", // Isi path foto bila ada, contoh: "photos/bubu.jpg"
+  bridePhoto: "assets-web/bride-jawa.webp",
 
   groomShort: "Dudu",
   groomFull: "Dudu",
@@ -19,7 +19,7 @@ const CONFIG = {
   groomMother: "Ibu Siti Aminah",
   groomHandle: "@dudu",
   groomIg: "https://instagram.com/dudu",
-  groomPhoto: "", // Isi path foto bila ada, contoh: "photos/dudu.jpg"
+  groomPhoto: "assets-web/groom-jawa.webp",
 
   // Target tanggal untuk hitung mundur (format ISO dengan zona WIB +07:00)
   eventIso: "2027-02-14T08:00:00+07:00",
