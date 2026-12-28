@@ -43,13 +43,13 @@ const CONFIG = {
   // Opsional: isi URL/path file MP3 Anda. Jika kosong, musik kotak-musik lembut dimainkan otomatis lewat Web Audio.
   musicUrl: "assets-web/music.mp3",
 
-  // Galeri Momen: foto asli pasangan
+  // Galeri Momen: tampilan kartu memakai ilustrasi AI cat air, saat diklik muncul foto asli beranimasi
   gallery: [
-    { src: "assets-web/gal-1.webp", caption: "Momen Bahagia Bersama", isPhoto: true, wide: true },
-    { src: "assets-web/gal-2.webp", caption: "Tawa Kecil Berdua", isPhoto: true },
-    { src: "assets-web/gal-3.webp", caption: "Cerita di Gubuk Taman", isPhoto: true },
-    { src: "assets-web/gal-4.webp", caption: "Melangkah Seiring", isPhoto: true },
-    { src: "assets-web/gal-5.webp", caption: "Langkah di Antara Hutan", isPhoto: true },
+    { aiSrc: "assets-web/gal-1-ai.webp", src: "assets-web/gal-1.webp", caption: "Momen Bahagia Bersama", isPhoto: true, wide: true },
+    { aiSrc: "assets-web/gal-2-ai.webp", src: "assets-web/gal-2.webp", caption: "Tawa Kecil Berdua", isPhoto: true },
+    { aiSrc: "assets-web/gal-3-ai.webp", src: "assets-web/gal-3.webp", caption: "Cerita di Gubuk Taman", isPhoto: true },
+    { aiSrc: "assets-web/gal-4-ai.webp", src: "assets-web/gal-4.webp", caption: "Melangkah Seiring", isPhoto: true },
+    { aiSrc: "assets-web/gal-5-ai.webp", src: "assets-web/gal-5.webp", caption: "Langkah di Antara Hutan", isPhoto: true },
   ],
 
   gifts: [
@@ -105,7 +105,7 @@ function bindConfig() {
     fig.dataset.tilt = idx % 2 === 0 ? "-3" : "3";
     fig.innerHTML = `
       <div class="gallery-art-box">
-        <img src="${item.src}" alt="${item.caption}" loading="lazy" class="${item.isPhoto ? "photo-cover" : ""}" />
+        <img src="${item.aiSrc || item.src}" alt="${item.caption}" loading="lazy" class="${item.isPhoto ? "photo-cover" : ""}" />
       </div>
       <figcaption class="gallery-cap">${item.caption}</figcaption>
     `;
@@ -743,23 +743,69 @@ function launchGalleryButterflies(originX, originY) {
   requestAnimationFrame(step);
 }
 
+let lbRevealTimer;
+
+function setLightboxMode(mode) {
+  const fig = document.getElementById("lightboxFigure");
+  const showReal = mode === "real";
+  fig.classList.toggle("is-revealed", showReal);
+  document.querySelectorAll(".lb-toggle-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.mode === mode);
+  });
+}
+
 function openLightbox(item, cx, cy) {
+  clearTimeout(lbRevealTimer);
   const lb = document.getElementById("lightbox");
-  document.getElementById("lightboxImg").src = item.src;
-  document.getElementById("lightboxImg").alt = item.caption;
+  const fig = document.getElementById("lightboxFigure");
+  const aiImg = document.getElementById("lightboxAiImg");
+  const realImg = document.getElementById("lightboxImg");
+  const toggle = document.getElementById("lightboxToggle");
+
+  const hasAi = Boolean(item.aiSrc && item.aiSrc !== item.src);
+  aiImg.src = hasAi ? item.aiSrc : item.src;
+  aiImg.alt = `${item.caption} (Ilustrasi)`;
+  realImg.src = item.src;
+  realImg.alt = item.caption;
   document.getElementById("lightboxCap").textContent = item.caption;
+  toggle.hidden = !hasAi;
+
+  // Always start on the AI watercolor illustration, then bloom into the real photo
+  fig.classList.remove("is-revealed");
+  document.querySelectorAll(".lb-toggle-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.mode === (hasAi ? "ai" : "real"));
+  });
+
   lb.hidden = false;
   requestAnimationFrame(() => {
     lb.classList.add("open");
   });
   launchGalleryButterflies(cx || window.innerWidth / 2, cy || window.innerHeight / 2);
+
+  if (hasAi) {
+    const triggerReveal = () => {
+      if (lb.hidden) return;
+      lbRevealTimer = setTimeout(() => {
+        if (!lb.hidden) setLightboxMode("real");
+      }, 620);
+    };
+    if (realImg.complete && realImg.naturalWidth > 0) {
+      triggerReveal();
+    } else {
+      realImg.addEventListener("load", triggerReveal, { once: true });
+    }
+  } else {
+    setLightboxMode("real");
+  }
 }
 
 function closeLightbox() {
+  clearTimeout(lbRevealTimer);
   const lb = document.getElementById("lightbox");
   lb.classList.remove("open");
   setTimeout(() => {
     lb.hidden = true;
+    document.getElementById("lightboxFigure").classList.remove("is-revealed");
   }, 360);
 }
 
@@ -771,6 +817,13 @@ function initModalsAndToggles() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !lb.hidden) closeLightbox();
+  });
+  document.querySelectorAll(".lb-toggle-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearTimeout(lbRevealTimer);
+      setLightboxMode(btn.dataset.mode);
+    });
   });
 
   const giftBtn = document.getElementById("toggleGiftBtn");

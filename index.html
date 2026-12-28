@@ -615,7 +615,7 @@
         <div class="section-head reveal">
           <p class="eyebrow">Potret &amp; Kenangan</p>
           <h2 class="section-title">Galeri Momen</h2>
-          <p class="section-desc">Ketuk setiap kartu untuk memperbesar potret dan kisah kami.</p>
+          <p class="section-desc">Ketuk setiap ilustrasi untuk melihat potret asli dan kisah kami.</p>
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
@@ -810,9 +810,17 @@
     <!-- Gallery Lightbox Modal -->
     <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau Galeri">
       <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup">×</button>
-      <figure class="lightbox-figure">
-        <img id="lightboxImg" src="" alt=""  decoding="async" />
+      <figure class="lightbox-figure" id="lightboxFigure">
+        <div class="lightbox-media" id="lightboxMedia">
+          <img id="lightboxAiImg" class="lb-img lb-img-ai" src="" alt="" decoding="async" />
+          <img id="lightboxImg" class="lb-img lb-img-real" src="" alt="" decoding="async" />
+          <span class="lb-shimmer" aria-hidden="true"></span>
+        </div>
         <figcaption id="lightboxCap"></figcaption>
+        <div class="lightbox-toggle" id="lightboxToggle" role="group" aria-label="Pilih tampilan gambar">
+          <button type="button" class="lb-toggle-btn" data-mode="ai">Ilustrasi</button>
+          <button type="button" class="lb-toggle-btn active" data-mode="real">Foto Asli</button>
+        </div>
       </figure>
     </div>
 
