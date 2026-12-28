@@ -355,21 +355,17 @@ const SPRITE_META = {
 };
 
 function apply3DWingFlap(wingL, wingR, flapCycle, isBurst = false) {
-  // Asymmetric realistic wingbeat: quick downstroke, smooth fold up to 74°!
+  // Pure compositor-only 3D rotateY wingbeat (no per-frame filter repaint lag!)
   const shaped = Math.pow(flapCycle, 0.72);
   const maxFold = isBurst ? 76 : 70;
-  const wingDeg = -16 + shaped * (maxFold + 16); // -16deg (spread low) .. +70/+76deg (folded up in 3D!)
-  const shade = (0.86 + (1 - shaped) * 0.16).toFixed(2);
+  const wingDeg = -16 + shaped * (maxFold + 16);
 
   if (wingL) {
     wingL.style.transform = `rotateY(${wingDeg.toFixed(1)}deg)`;
-    wingL.style.filter = `brightness(${shade})`;
   }
   if (wingR) {
     wingR.style.transform = `rotateY(${(-wingDeg).toFixed(1)}deg)`;
-    wingR.style.filter = `brightness(${shade})`;
   }
-  // Subtle body lift as wings push downward
   return 0.94 + (1 - shaped) * 0.08;
 }
 
@@ -396,7 +392,7 @@ function launchEnvelopeButterflySwarm(originX, originY) {
 
   const keys = ["bf1", "bf2", "bf3", "bf4", "bf5", "bf6"];
   const vh = window.innerHeight;
-  const count = 38;
+  const count = 22; // Crisp & lightweight on mobile GPUs while still feeling lush!
   const butterflies = [];
 
   for (let i = 0; i < count; i++) {
@@ -784,6 +780,7 @@ function initModalsAndToggles() {
     giftPanel.hidden = !open;
     giftBtn.setAttribute("aria-expanded", String(open));
     giftBtn.querySelector("span").textContent = open ? "Tutup Amplop Digital" : "Kirim Hadiah";
+    refreshLayoutMetrics();
   });
 
   document.getElementById("backToTop").addEventListener("click", () => {
@@ -930,18 +927,39 @@ function cacheScrollTargets() {
     bobPx: 4.0 + ((i * 19) % 6) * 0.85,
     breathe: 0.03 + ((i * 13) % 5) * 0.008,
     isFlora: el.classList.contains("flora") || el.classList.contains("event-accent") || el.classList.contains("ladybug"),
+    visible: false,
   }));
-  bloomEls = Array.from(document.querySelectorAll("[data-bloom]")).map((el, i) => ({
-    el,
-    phase: (i * 2.11) % (Math.PI * 2),
-    freq: 0.95 + ((i * 29) % 8) * 0.11,
-    swayDeg: 3.4 + ((i * 17) % 6) * 0.6,
-  }));
+  bloomEls = Array.from(document.querySelectorAll("[data-bloom]"))
+    .filter((el) => !el.hasAttribute("data-parallax"))
+    .map((el, i) => ({
+      el,
+      phase: (i * 2.11) % (Math.PI * 2),
+      freq: 0.95 + ((i * 29) % 8) * 0.11,
+      swayDeg: 3.4 + ((i * 17) % 6) * 0.6,
+      visible: false,
+    }));
   storyNodes = Array.from(document.querySelectorAll(".story-node img"));
   depthCards = Array.from(
-    document.querySelectorAll(".section-head, .quote-card, .profile-card, .ribbon-box, .event-card, .dresscode-card")
+    document.querySelectorAll(".section-head, .quote-card, .profile-card, .ribbon-box, .event-card")
   );
   tiltCards = Array.from(document.querySelectorAll(".gallery-card[data-tilt]"));
+
+  // Track which floral elements are actually near the viewport so off-screen ones cost 0ms!
+  const visMap = new WeakMap();
+  parallaxEls.forEach((item) => visMap.set(item.el, item));
+  bloomEls.forEach((item) => visMap.set(item.el, item));
+
+  const visObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        const rec = visMap.get(e.target);
+        if (rec) rec.visible = e.isIntersecting;
+      });
+    },
+    { rootMargin: "180px 0px 180px 0px" }
+  );
+  parallaxEls.forEach((item) => visObserver.observe(item.el));
+  bloomEls.forEach((item) => visObserver.observe(item.el));
 
   document.querySelectorAll(".flyer[data-fly]").forEach((el) => {
     flyerEls[el.dataset.fly] = el;
@@ -1065,27 +1083,25 @@ function updateFlyers(progress, shellW, vh, nowSec) {
 }
 
 function updateLivingFlowers(vh, nowSec) {
-  // Multi-layer depth parallax + rich scroll-bloom + individual organic breeze on EVERY section's flowers!
-  parallaxEls.forEach((item) => {
+  // ONLY animate flowers flagged visible by IntersectionObserver (zero off-screen layout thrashing!)
+  for (let i = 0; i < parallaxEls.length; i++) {
+    const item = parallaxEls[i];
+    if (!item.visible) continue;
     const { el, phase, freq, swayDeg, bobPx, breathe, isFlora } = item;
     const rect = el.getBoundingClientRect();
-    if (rect.bottom < -220 || rect.top > vh + 220) return;
 
     const speed = parseFloat(el.dataset.parallax || 0);
     const driftX = parseFloat(el.dataset.driftX || 0);
     const rot = parseFloat(el.dataset.rotate || 0);
     const scaleAttr = el.dataset.scaleRange;
 
-    const center = rect.top + rect.height / 2;
-    const norm = (center - vh / 2) / vh;
-
+    const norm = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
     const wave = Math.sin(nowSec * freq + phase);
     const wave2 = Math.cos(nowSec * (freq * 0.72) + phase);
 
-    // Stronger 3D-feel vertical & lateral parallax travel (240px depth range!)
-    const ty = norm * speed * 240 + (isFlora ? wave * bobPx : 0);
-    const tx = norm * driftX * 1.4 + (isFlora ? wave2 * (bobPx * 0.6) : 0);
-    const r = norm * rot * 1.35 + (isFlora ? wave * swayDeg : 0);
+    const ty = norm * speed * 200 + (isFlora ? wave * bobPx : 0);
+    const tx = norm * driftX * 1.25 + (isFlora ? wave2 * (bobPx * 0.55) : 0);
+    const r = norm * rot * 1.2 + (isFlora ? wave * swayDeg : 0);
 
     let scaleVal = 1;
     if (scaleAttr) {
@@ -1093,52 +1109,63 @@ function updateLivingFlowers(vh, nowSec) {
       const t = clamp(1 - Math.abs(norm));
       scaleVal = s1 + (s0 - s1) * t;
     } else if (el.dataset.bloom === "true") {
-      // Noticeable bloom-open as each flower enters & crosses viewport center!
-      const vis = clamp(1.16 - Math.abs(norm) * 1.15, 0.56, 1.12);
-      scaleVal = vis + wave * breathe;
+      scaleVal = clamp(1.14 - Math.abs(norm) * 1.1, 0.6, 1.1) + wave * breathe;
     } else if (isFlora) {
-      scaleVal = 1 + wave * (breathe * 0.75);
+      scaleVal = 1 + wave * (breathe * 0.7);
     }
 
-    el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${r.toFixed(2)}deg) scale(${scaleVal.toFixed(3)})`;
-  });
+    el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${r.toFixed(1)}deg) scale(${scaleVal.toFixed(3)})`;
+  }
 
-  bloomEls.forEach(({ el, phase, freq, swayDeg }) => {
-    if (el.hasAttribute("data-parallax")) return;
+  for (let i = 0; i < bloomEls.length; i++) {
+    const item = bloomEls[i];
+    if (!item.visible) continue;
+    const { el, phase, freq, swayDeg } = item;
     const rect = el.getBoundingClientRect();
-    if (rect.bottom < -90 || rect.top > vh + 90) return;
     const norm = clamp((vh - rect.top) / (vh * 0.92), 0, 1);
     const baseRot = parseFloat(el.dataset.rotate || 0);
     const wave = Math.sin(nowSec * freq + phase);
-    const scale = 0.52 + Math.sin(norm * Math.PI * 0.5) * 0.56 + wave * 0.04;
+    const scale = 0.56 + Math.sin(norm * Math.PI * 0.5) * 0.5 + wave * 0.035;
     const deg = baseRot * (1 - norm) + wave * swayDeg;
-    el.style.transform = `scale(${scale.toFixed(3)}) rotate(${deg.toFixed(2)}deg)`;
-  });
+    el.style.transform = `scale(${scale.toFixed(3)}) rotate(${deg.toFixed(1)}deg)`;
+  }
 
-  // Timeline milestone flowers bloom & spin gently as you scroll past each year!
-  storyNodes.forEach((img, idx) => {
+  for (let idx = 0; idx < storyNodes.length; idx++) {
+    const img = storyNodes[idx];
     const rect = img.getBoundingClientRect();
-    if (rect.bottom < -60 || rect.top > vh + 60) return;
+    if (rect.bottom < -40 || rect.top > vh + 40) continue;
     const norm = clamp((vh * 0.85 - rect.top) / (vh * 0.55), 0, 1);
     const wave = Math.sin(nowSec * 1.4 + idx * 1.5);
-    const scale = 0.45 + norm * 0.6 + wave * 0.04;
-    const deg = (1 - norm) * -32 + wave * 4;
+    const scale = 0.5 + norm * 0.54 + wave * 0.035;
+    const deg = (1 - norm) * -28 + wave * 3.5;
     img.style.transform = `scale(${scale.toFixed(3)}) rotate(${deg.toFixed(1)}deg)`;
-  });
+  }
+}
+
+let cachedShellW = Math.min(window.innerWidth, 430);
+let cachedMaxScroll = 1;
+let ambientFrameCount = 0;
+
+function refreshLayoutMetrics() {
+  const shell = document.getElementById("inviteShell");
+  cachedShellW = shell ? shell.clientWidth : Math.min(window.innerWidth, 430);
+  cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 }
 
 function startAmbientButterflyLoop() {
   if (ambientLoopStarted || prefersReduced) return;
   ambientLoopStarted = true;
+  refreshLayoutMetrics();
   const tick = (now) => {
     ambientClock = now / 1000;
+    ambientFrameCount++;
     const vh = window.innerHeight;
-    const shell = document.getElementById("inviteShell");
-    const shellW = shell ? shell.clientWidth : Math.min(window.innerWidth, 430);
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-    const progress = clamp(smoothY / maxScroll, 0, 1);
-    updateFlyers(progress, shellW, vh, ambientClock);
-    updateLivingFlowers(vh, ambientClock);
+    const progress = clamp(smoothY / cachedMaxScroll, 0, 1);
+    updateFlyers(progress, cachedShellW, vh, ambientClock);
+    // Throttle ambient breeze on flowers to 30fps (silky smooth while cutting CPU load in half!)
+    if (ambientFrameCount % 2 === 0) {
+      updateLivingFlowers(vh, ambientClock);
+    }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -1244,7 +1271,10 @@ function initScrollRevealAndParallax() {
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", () => updateScrollAnimations(true), { passive: true });
+  window.addEventListener("resize", () => {
+    refreshLayoutMetrics();
+    updateScrollAnimations(true);
+  }, { passive: true });
 
   // Initial pass
   updateScrollAnimations(true);
