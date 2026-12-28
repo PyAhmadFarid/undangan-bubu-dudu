@@ -41,7 +41,7 @@ const CONFIG = {
   resepsiMap: "https://maps.google.com/?q=Dago+Pakar+Bandung",
 
   // Opsional: isi URL/path file MP3 Anda. Jika kosong, musik kotak-musik lembut dimainkan otomatis lewat Web Audio.
-  musicUrl: "",
+  musicUrl: "assets-web/music.mp3",
 
   // Galeri Momen: foto asli pasangan
   gallery: [
