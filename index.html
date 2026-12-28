@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF7F0" />
+  <title>Undangan Pernikahan — Bubu &amp; Dudu</title>
+  <meta name="description" content="Dengan penuh kebahagiaan kami mengundang Anda untuk hadir di hari pernikahan Bubu & Dudu." />
+
+  <!-- Open Graph preview -->
+  <meta property="og:title" content="The Wedding of Bubu & Dudu" />
+  <meta property="og:description" content="Sabtu, 14 Februari 2027 · Buka undangan digital kami." />
+  <meta property="og:type" content="website" />
+
+  <!-- Refined botanical editorial typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Ambient desktop backdrop so the mobile invitation feels framed like fine stationery -->
+  <div class="desktop-backdrop" aria-hidden="true">
+    <img src="assets-web/arr-2.webp" alt="" class="desk-flora desk-flora-tl" />
+    <img src="assets-web/arr-1.webp" alt="" class="desk-flora desk-flora-br" />
+  </div>
+
+  <!-- Mobile-first invitation shell -->
+  <div class="invite-shell" id="inviteShell">
+    <!-- Persistent ultra-soft scenic watercolor meadow backdrop -->
+    <div class="scenic-bg" aria-hidden="true"></div>
+    <!-- Subtle handmade cotton paper grain overlay -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Scroll-driven top progress vine -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-fill" id="progressFill"></div>
+      <img src="assets-web/fl-pink-rosebud.webp" alt="" class="scroll-progress-bud" id="progressBud" />
+    </div>
+
+    <!-- Persistent TRUE 3D butterflies (two-sided hinged left+right wings) & bees gliding with scroll -->
+    <div class="sky-layer" id="skyLayer" aria-hidden="true">
+      <div class="flyer bf-3d" data-fly="bf1">
+        <div class="bf-rig">
+          <img class="wing wing-l" src="assets-web/bf1-l.webp" alt="" />
+          <img class="wing wing-r" src="assets-web/bf1-r.webp" alt="" />
+        </div>
+      </div>
+      <div class="flyer bf-3d" data-fly="bf2">
+        <div class="bf-rig">
+          <img class="wing wing-l" src="assets-web/bf2-l.webp" alt="" />
+          <img class="wing wing-r" src="assets-web/bf2-r.webp" alt="" />
+        </div>
+      </div>
+      <div class="flyer bf-3d" data-fly="bf3">
+        <div class="bf-rig">
+          <img class="wing wing-l" src="assets-web/bf3-l.webp" alt="" />
+          <img class="wing wing-r" src="assets-web/bf3-r.webp" alt="" />
+        </div>
+      </div>
+      <div class="flyer bf-3d" data-fly="bf4">
+        <div class="bf-rig">
+          <img class="wing wing-l" src="assets-web/bf4-l.webp" alt="" />
+          <img class="wing wing-r" src="assets-web/bf4-r.webp" alt="" />
+        </div>
+      </div>
+      <div class="flyer bf-3d" data-fly="bf5">
+        <div class="bf-rig">
+          <img class="wing wing-l" src="assets-web/bf5-l.webp" alt="" />
+          <img class="wing wing-r" src="assets-web/bf5-r.webp" alt="" />
+        </div>
+      </div>
+      <div class="flyer bf-3d" data-fly="bf6">
+        <div class="bf-rig">
+          <img class="wing wing-l" src="assets-web/bf6-l.webp" alt="" />
+          <img class="wing wing-r" src="assets-web/bf6-r.webp" alt="" />
+        </div>
+      </div>
+      <div class="flyer flyer-bee" data-fly="bee1">
+        <div class="bee-buzz"><img src="assets-web/bee-1.webp" alt="" /></div>
+      </div>
+      <div class="flyer flyer-bee" data-fly="bee2">
+        <div class="bee-buzz alt"><img src="assets-web/bee-2.webp" alt="" /></div>
+      </div>
+    </div>
+
+    <!-- Burst swarm overlay when envelope opens -->
+    <div class="envelope-swarm" id="envelopeSwarm" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         COVER GATE — 3D BLOOMING FLORAL GARDEN & MONOGRAM
+    ====================================================== -->
+    <div class="cover-gate" id="coverGate" role="dialog" aria-modal="true" aria-label="Pembuka Undangan Taman Bunga">
+      <!-- Dreamy hand-painted watercolor scenic meadow background -->
+      <div class="cover-scenery" aria-hidden="true"></div>
+
+      <!-- True 3D perspective stage for zooming & blooming flowers -->
+      <div class="bloom-stage" id="bloomStage">
+        <!-- Layer 1: Clean diagonal corner watercolor bouquets (less crowded!) -->
+        <img src="assets-web/arr-3.webp" alt="" class="bloom-flora bf-corner-tr" style="--bx:130px; --by:-150px; --bz:260px; --br:18deg; --bs:1.45; --bd:0.05s;" />
+        <img src="assets-web/arr-1.webp" alt="" class="bloom-flora bf-corner-bl" style="--bx:-135px; --by:165px; --bz:260px; --br:-16deg; --bs:1.45; --bd:0.06s;" />
+
+        <!-- Layer 2: 4 curated airy accent blooms framing the monogram -->
+        <img src="assets-web/fl-pink-peony.webp" alt="" class="bloom-flora bf-petal p1" style="--bx:-145px; --by:-165px; --bz:360px; --br:-38deg; --bs:1.8; --bd:0.02s;" />
+        <img src="assets-web/fl-yellow-anemone.webp" alt="" class="bloom-flora bf-petal p4" style="--bx:180px; --by:10px; --bz:370px; --br:42deg; --bs:1.85; --bd:0.04s;" />
+        <img src="assets-web/fl-magenta-rose.webp" alt="" class="bloom-flora bf-petal p5" style="--bx:-150px; --by:135px; --bz:350px; --br:-34deg; --bs:1.75; --bd:0.09s;" />
+        <img src="assets-web/fl-blue-poppy.webp" alt="" class="bloom-flora bf-petal p6" style="--bx:150px; --by:130px; --bz:360px; --br:32deg; --bs:1.75; --bd:0.06s;" />
+
+        <!-- Layer 2b: 10-flower 3D Blooming Rosette tucked around center — visibly UNFURLS & OPENS during zoom-in! -->
+        <div class="bloom-rosette" aria-hidden="true">
+          <img src="assets-web/fl-pink-peony.webp" alt="" class="rosette-petal rp-1" style="--ang:0deg; --ox:0px; --oy:-122px; --zx:0px; --zy:-240px; --d:0.00s;" />
+          <img src="assets-web/fl-blush-rose.webp" alt="" class="rosette-petal rp-2" style="--ang:36deg; --ox:74px; --oy:-100px; --zx:150px; --zy:-195px; --d:0.03s;" />
+          <img src="assets-web/fl-blue-poppy.webp" alt="" class="rosette-petal rp-3" style="--ang:72deg; --ox:118px; --oy:-38px; --zx:230px; --zy:-74px; --d:0.06s;" />
+          <img src="assets-web/fl-yellow-anemone.webp" alt="" class="rosette-petal rp-4" style="--ang:108deg; --ox:118px; --oy:38px; --zx:230px; --zy:76px; --d:0.09s;" />
+          <img src="assets-web/fl-peach-peony.webp" alt="" class="rosette-petal rp-5" style="--ang:144deg; --ox:74px; --oy:100px; --zx:148px; --zy:198px; --d:0.12s;" />
+          <img src="assets-web/fl-cream-rose.webp" alt="" class="rosette-petal rp-6" style="--ang:180deg; --ox:0px; --oy:122px; --zx:0px; --zy:242px; --d:0.02s;" />
+          <img src="assets-web/fl-magenta-rose.webp" alt="" class="rosette-petal rp-7" style="--ang:216deg; --ox:-74px; --oy:100px; --zx:-148px; --zy:198px; --d:0.05s;" />
+          <img src="assets-web/fl-lilac-anemone.webp" alt="" class="rosette-petal rp-8" style="--ang:252deg; --ox:-118px; --oy:38px; --zx:-230px; --zy:76px; --d:0.08s;" />
+          <img src="assets-web/fl-peach-anemone.webp" alt="" class="rosette-petal rp-9" style="--ang:288deg; --ox:-118px; --oy:-38px; --zx:-230px; --zy:-74px; --d:0.11s;" />
+          <img src="assets-web/fl-blush-anemone.webp" alt="" class="rosette-petal rp-10" style="--ang:324deg; --ox:-74px; --oy:-100px; --zx:-150px; --zy:-195px; --d:0.04s;" />
+        </div>
+
+        <!-- Layer 3: Centerpiece Botanical Wreath & Monogram Crest -->
+        <div class="cover-center">
+          <div class="cover-crest" id="coverCrest" role="button" tabindex="0" aria-label="Ketuk untuk membuka undangan">
+            <img src="assets-web/arr-5.webp" alt="Karangan bunga cat air" class="crest-wreath" />
+            <div class="crest-inner">
+              <h1 class="crest-monogram" data-bind="monogram">B &amp; D</h1>
+            </div>
+          </div>
+
+          <div class="cover-footer">
+            <div class="cover-guest-card">
+              <span class="guest-label">Kepada Yth. Bapak / Ibu / Saudara/i</span>
+              <strong class="guest-name" id="guestName">Tamu Undangan</strong>
+            </div>
+
+            <button class="btn-primary open-btn" id="openInviteBtn" type="button">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c2.5 3.5 5 5.5 5 9a5 5 0 1 1-10 0c0-3.5 2.5-5.5 5-9Z" />
+                  <path d="M12 12v9" />
+                </svg>
+              </span>
+              <span>Buka Undangan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         MAIN SCROLLABLE INVITATION
+    ====================================================== -->
+    <main class="invite-main" id="inviteMain">
+
+      <!-- SECTION 1: HERO -->
+      <section class="section hero" id="hero">
+        <img
+          src="assets-web/arr-3.webp"
+          alt=""
+          class="flora flora-hero-tr"
+          data-parallax="-0.22"
+          data-drift-x="28"
+          data-rotate="8"
+        />
+        <img
+          src="assets-web/arr-1.webp"
+          alt=""
+          class="flora flora-hero-bl"
+          data-parallax="0.18"
+          data-drift-x="-24"
+          data-rotate="-7"
+        />
+        <img
+          src="assets-web/fl-blue-poppy.webp"
+          alt=""
+          class="flora flora-hero-fl1"
+          data-parallax="-0.32"
+          data-rotate="-24"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/fl-blush-rose.webp"
+          alt=""
+          class="flora flora-hero-fl2"
+          data-parallax="0.28"
+          data-rotate="20"
+          data-bloom="true"
+        />
+
+        <div class="hero-frame-wrap" data-parallax="0.08" data-scale-range="1,0.92">
+          <img src="assets-web/arr-4.webp" alt="Bingkai pita bunga cat air" class="hero-oval-art" />
+          <div class="hero-copy">
+            <p class="eyebrow">The Wedding Of</p>
+            <h2 class="hero-title">
+              <span data-bind="brideShort">Bubu</span>
+              <span class="script-amp">&amp;</span>
+              <span data-bind="groomShort">Dudu</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hairline-ornament"><span></span><i>✦</i><span></span></div>
+          <p class="hero-date" data-bind="dateFull">Sabtu, 14 Februari 2027</p>
+          <p class="hero-loc" data-bind="cityShort">Bandung, Jawa Barat</p>
+        </div>
+
+        <a href="#quote" class="scroll-cue" aria-label="Gulir ke bawah">
+          <span>Gulir Perlahan</span>
+          <div class="scroll-cue-line"><i></i></div>
+        </a>
+      </section>
+
+      <!-- SECTION 2: AYAT / KUTIPAN -->
+      <section class="section quote-section" id="quote">
+        <img
+          src="assets-web/stem-delphinium.webp"
+          alt=""
+          class="flora flora-stem-l"
+          data-parallax="-0.16"
+          data-drift-x="-18"
+          data-rotate="-10"
+        />
+        <img
+          src="assets-web/stem-yellow-spray.webp"
+          alt=""
+          class="flora flora-stem-r"
+          data-parallax="0.16"
+          data-drift-x="18"
+          data-rotate="12"
+        />
+
+        <div class="quote-card reveal" data-bloom-card>
+          <img src="assets-web/bow-3.webp" alt="" class="card-bow" data-parallax="-0.08" />
+          <p class="eyebrow subtle">QS. Ar-Rum : 21</p>
+          <p class="quote-text">
+            “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
+          </p>
+          <div class="mini-bloom-row">
+            <img src="assets-web/fl-forgetmenot.webp" alt="" data-bloom="true" data-rotate="-14" />
+            <img src="assets-web/fl-peach-anemone.webp" alt="" data-bloom="true" data-rotate="10" />
+            <img src="assets-web/fl-hydrangea-green.webp" alt="" data-bloom="true" data-rotate="-8" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MEMPELAI -->
+      <section class="section couple-section" id="couple">
+        <img
+          src="assets-web/arr-2.webp"
+          alt=""
+          class="flora flora-couple-top"
+          data-parallax="-0.18"
+          data-drift-x="20"
+          data-rotate="6"
+        />
+        <img
+          src="assets-web/stem-eucalyptus.webp"
+          alt=""
+          class="flora flora-couple-mid-l"
+          data-parallax="0.24"
+          data-rotate="-16"
+        />
+        <img
+          src="assets-web/stem-sage.webp"
+          alt=""
+          class="flora flora-couple-mid-r"
+          data-parallax="-0.2"
+          data-rotate="14"
+        />
+
+        <div class="section-head reveal">
+          <p class="eyebrow">Bismillahirrahmanirrahim</p>
+          <h2 class="section-title">Mempelai</h2>
+          <p class="section-desc">
+            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+          </p>
+        </div>
+
+        <!-- Bride -->
+        <article class="profile-card reveal">
+          <div class="ribbon-portrait" data-parallax="-0.06">
+            <div class="portrait-inner" id="bridePortrait">
+              <img src="assets-web/fl-pink-peony.webp" alt="" class="portrait-art" data-bloom="true" />
+              <span class="portrait-monogram" data-bind="brideInitial">B</span>
+              <span class="portrait-caption">Mempelai Wanita</span>
+            </div>
+            <img src="assets-web/frame-port-1.webp" alt="Bingkai pita" class="portrait-frame" />
+          </div>
+          <h3 class="person-name" data-bind="brideFull">Bubu</h3>
+          <p class="person-parents">
+            Putri pertama dari<br />
+            <strong data-bind="brideFather">Bpk. Hendra Kusuma</strong> &amp; <strong data-bind="brideMother">Ibu Ratna Dewi</strong>
+          </p>
+          <a class="ig-pill" href="https://instagram.com" target="_blank" rel="noopener" data-bind-href="brideIg">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span data-bind="brideHandle">@bubu</span>
+          </a>
+        </article>
+
+        <!-- Ornamental Ampersand -->
+        <div class="couple-divider reveal">
+          <img src="assets-web/fl-yellow-anemone.webp" alt="" class="div-flower" data-bloom="true" data-rotate="-22" />
+          <span class="divider-amp">&amp;</span>
+          <img src="assets-web/fl-magenta-rose.webp" alt="" class="div-flower" data-bloom="true" data-rotate="18" />
+        </div>
+
+        <!-- Groom -->
+        <article class="profile-card reveal">
+          <div class="ribbon-portrait" data-parallax="0.06">
+            <div class="portrait-inner groom" id="groomPortrait">
+              <img src="assets-web/fl-blue-poppy.webp" alt="" class="portrait-art" data-bloom="true" />
+              <span class="portrait-monogram" data-bind="groomInitial">D</span>
+              <span class="portrait-caption">Mempelai Pria</span>
+            </div>
+            <img src="assets-web/frame-port-2.webp" alt="Bingkai pita" class="portrait-frame" />
+          </div>
+          <h3 class="person-name" data-bind="groomFull">Dudu</h3>
+          <p class="person-parents">
+            Putra kedua dari<br />
+            <strong data-bind="groomFather">Bpk. Agus Santoso</strong> &amp; <strong data-bind="groomMother">Ibu Siti Aminah</strong>
+          </p>
+          <a class="ig-pill" href="https://instagram.com" target="_blank" rel="noopener" data-bind-href="groomIg">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span data-bind="groomHandle">@dudu</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- SECTION 4: COUNTDOWN / SAVE THE DATE -->
+      <section class="section countdown-section" id="countdown">
+        <img
+          src="assets-web/fl-peach-peony.webp"
+          alt=""
+          class="flora flora-cd-l"
+          data-parallax="-0.32"
+          data-drift-x="-18"
+          data-rotate="-24"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/fl-hydrangea-blue.webp"
+          alt=""
+          class="flora flora-cd-r"
+          data-parallax="0.32"
+          data-drift-x="18"
+          data-rotate="22"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/stem-olive.webp"
+          alt=""
+          class="flora flora-cd-tr"
+          data-parallax="-0.24"
+          data-rotate="18"
+          data-bloom="true"
+        />
+
+        <div class="section-head reveal">
+          <p class="eyebrow">Menuju Hari Bahagia</p>
+          <h2 class="section-title">Save the Date</h2>
+        </div>
+
+        <div class="ribbon-box reveal" data-bloom-card>
+          <img src="assets-web/frame-land-1.webp" alt="" class="ribbon-box-frame" />
+          <div class="countdown-inner">
+            <div class="cd-grid" id="countdownGrid">
+              <div class="cd-cell"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">Hari</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">Jam</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">Menit</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">Detik</span></div>
+            </div>
+            <p class="cd-sub" data-bind="dateFull">Sabtu, 14 Februari 2027</p>
+          </div>
+        </div>
+
+        <div class="cta-row reveal">
+          <button class="btn-secondary" id="saveCalendarBtn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Simpan ke Kalender</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 5: RANGKAIAN ACARA -->
+      <section class="section events-section" id="events">
+        <img
+          src="assets-web/fl-hydrangea-yellow.webp"
+          alt=""
+          class="flora flora-ev-tl"
+          data-parallax="-0.2"
+          data-drift-x="-14"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/fl-hydrangea-peach.webp"
+          alt=""
+          class="flora flora-ev-br"
+          data-parallax="0.2"
+          data-drift-x="14"
+          data-bloom="true"
+        />
+
+        <div class="section-head reveal">
+          <img src="assets-web/bow-2.webp" alt="" class="head-bow" data-parallax="-0.06" />
+          <p class="eyebrow">Waktu &amp; Tempat</p>
+          <h2 class="section-title">Rangkaian Acara</h2>
+        </div>
+
+        <!-- Akad Nikah -->
+        <article class="event-card reveal">
+          <img src="assets-web/lady-1.webp" alt="" class="ladybug ladybug-1" data-parallax="-0.1" data-drift-x="10" data-rotate="10" />
+          <img src="assets-web/fl-pink-rosebud.webp" alt="" class="event-accent event-accent-tl" data-parallax="-0.12" data-rotate="-16" data-bloom="true" />
+          <img src="assets-web/fl-hydrangea-blue.webp" alt="" class="event-accent event-accent-br" data-parallax="0.12" data-rotate="10" data-bloom="true" />
+          <div class="event-body">
+            <img src="assets-web/bow-3.webp" alt="" class="event-bow" />
+            <span class="event-badge">Bagian Pertama</span>
+            <h3 class="event-title">Akad Nikah</h3>
+            <div class="event-schedule">
+              <div class="schedule-item">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span data-bind="akadDate">Sabtu, 14 Februari 2027</span>
+              </div>
+              <div class="schedule-item">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span data-bind="akadTime">08.00 – 10.00 WIB</span>
+              </div>
+            </div>
+            <div class="event-sep"><span></span><i>✦</i><span></span></div>
+            <p class="event-venue" data-bind="akadVenue">Paviliun Taman Anggrek</p>
+            <p class="event-addr" data-bind="akadAddr">Jl. Ciumbuleuit No. 88, Bandung, Jawa Barat</p>
+            <a class="btn-outline event-map-btn" href="https://maps.google.com" target="_blank" rel="noopener" data-bind-href="akadMap">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Buka Google Maps</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Resepsi -->
+        <article class="event-card reveal">
+          <img src="assets-web/lady-2.webp" alt="" class="ladybug ladybug-2" data-parallax="0.1" data-drift-x="-10" data-rotate="-12" />
+          <img src="assets-web/fl-peach-anemone.webp" alt="" class="event-accent event-accent-tr" data-parallax="-0.12" data-rotate="14" data-bloom="true" />
+          <img src="assets-web/fl-hydrangea-green.webp" alt="" class="event-accent event-accent-bl" data-parallax="0.12" data-rotate="-10" data-bloom="true" />
+          <div class="event-body resepsi">
+            <img src="assets-web/bow-3.webp" alt="" class="event-bow" />
+            <span class="event-badge">Bagian Kedua</span>
+            <h3 class="event-title">Resepsi Pernikahan</h3>
+            <div class="event-schedule">
+              <div class="schedule-item">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span data-bind="resepsiDate">Sabtu, 14 Februari 2027</span>
+              </div>
+              <div class="schedule-item">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span data-bind="resepsiTime">11.00 – 14.00 WIB</span>
+              </div>
+            </div>
+            <div class="event-sep"><span></span><i>✦</i><span></span></div>
+            <p class="event-venue" data-bind="resepsiVenue">Glasshouse Meadow Bandung</p>
+            <p class="event-addr" data-bind="resepsiAddr">Jl. Dago Pakar Barat No. 12, Bandung, Jawa Barat</p>
+            <a class="btn-outline event-map-btn" href="https://maps.google.com" target="_blank" rel="noopener" data-bind-href="resepsiMap">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Buka Google Maps</span>
+            </a>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- SECTION 6: KISAH CINTA (SCROLL-DRAWN VINE TIMELINE) -->
+      <section class="section story-section" id="story">
+        <img
+          src="assets-web/stem-leaf-flower.webp"
+          alt=""
+          class="flora flora-story-tr"
+          data-parallax="-0.3"
+          data-drift-x="16"
+          data-rotate="20"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/fl-yellow-stem.webp"
+          alt=""
+          class="flora flora-story-ml"
+          data-parallax="0.28"
+          data-drift-x="-16"
+          data-rotate="-18"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/fl-blush-anemone.webp"
+          alt=""
+          class="flora flora-story-br"
+          data-parallax="-0.26"
+          data-rotate="24"
+          data-bloom="true"
+        />
+        <div class="section-head reveal">
+          <p class="eyebrow">Perjalanan Kami</p>
+          <h2 class="section-title">Kisah Cinta</h2>
+        </div>
+
+        <div class="timeline" id="storyTimeline">
+          <!-- Vertical botanical stem drawn strictly by scroll -->
+          <svg class="timeline-vine" viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              id="vineTrack"
+              d="M20,0 C32,75 8,150 20,225 C32,300 8,375 20,450 C30,520 12,565 20,600"
+              fill="none"
+              stroke="rgba(127, 150, 117, 0.22)"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              id="vinePath"
+              d="M20,0 C32,75 8,150 20,225 C32,300 8,375 20,450 C30,520 12,565 20,600"
+              fill="none"
+              stroke="#7F9675"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <article class="story-item left reveal">
+            <div class="story-node"><img src="assets-web/fl-pink-bud.webp" alt="" /></div>
+            <div class="story-card">
+              <img src="assets-web/fl-forgetmenot.webp" alt="" class="story-deco deco-tl" data-bloom="true" data-rotate="-16" />
+              <img src="assets-web/stem-olive.webp" alt="" class="story-deco deco-bl" data-bloom="true" data-rotate="12" />
+              <span class="story-year">2022</span>
+              <h4>Pertemuan Pertama</h4>
+              <p>Berawal dari obrolan ringan di sebuah kedai kopi Bandung saat hujan sore turun perlahan.</p>
+            </div>
+          </article>
+
+          <article class="story-item right reveal">
+            <div class="story-node"><img src="assets-web/fl-coral-tulip.webp" alt="" /></div>
+            <div class="story-card">
+              <img src="assets-web/fl-yellow-anemone.webp" alt="" class="story-deco deco-tr" data-bloom="true" data-rotate="18" />
+              <img src="assets-web/fl-pink-rosebud.webp" alt="" class="story-deco deco-br" data-bloom="true" data-rotate="-14" />
+              <span class="story-year">2023</span>
+              <h4>Menjalin Kasih</h4>
+              <p>Satu langkah sederhana menjadi banyak tawa, perjalanan kecil, dan doa yang saling bertaut.</p>
+            </div>
+          </article>
+
+          <article class="story-item left reveal">
+            <div class="story-node"><img src="assets-web/fl-magenta-tulip.webp" alt="" /></div>
+            <div class="story-card">
+              <img src="assets-web/fl-lilac-anemone.webp" alt="" class="story-deco deco-tl" data-bloom="true" data-rotate="-18" />
+              <img src="assets-web/fl-hydrangea-green.webp" alt="" class="story-deco deco-bl" data-bloom="true" data-rotate="14" />
+              <span class="story-year">2026</span>
+              <h4>Hari Lamaran</h4>
+              <p>Di hadapan kedua keluarga, niat baik terucap untuk membangun rumah tangga bersama.</p>
+            </div>
+          </article>
+
+          <article class="story-item right reveal">
+            <div class="story-node"><img src="assets-web/fl-cream-rose.webp" alt="" /></div>
+            <div class="story-card">
+              <img src="assets-web/fl-peach-peony.webp" alt="" class="story-deco deco-tr" data-bloom="true" data-rotate="16" />
+              <img src="assets-web/fl-hydrangea-blue.webp" alt="" class="story-deco deco-br" data-bloom="true" data-rotate="-12" />
+              <span class="story-year">2027</span>
+              <h4>Hari Bahagia</h4>
+              <p>InsyaAllah kami mengikat janji suci untuk selamanya, ditemani doa dan senyum orang-orang tersayang.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 7: GALERI MOMEN -->
+      <section class="section gallery-section" id="gallery">
+        <img
+          src="assets-web/stem-purple.webp"
+          alt=""
+          class="flora flora-gal-l"
+          data-parallax="-0.3"
+          data-drift-x="-16"
+          data-rotate="-18"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/stem-chamomile.webp"
+          alt=""
+          class="flora flora-gal-r"
+          data-parallax="0.32"
+          data-drift-x="16"
+          data-rotate="18"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/fl-blush-rose.webp"
+          alt=""
+          class="flora flora-gal-tr"
+          data-parallax="-0.26"
+          data-rotate="26"
+          data-bloom="true"
+        />
+
+        <div class="section-head reveal">
+          <p class="eyebrow">Potret &amp; Kenangan</p>
+          <h2 class="section-title">Galeri Momen</h2>
+          <p class="section-desc">Ketuk setiap kartu untuk memperbesar potret dan kisah kami.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Populated cleanly from CONFIG.gallery in script.js -->
+        </div>
+      </section>
+
+      <!-- SECTION 8: TANDA KASIH / AMPLOP DIGITAL -->
+      <section class="section gift-section" id="gift">
+        <img
+          src="assets-web/fl-lilac-anemone.webp"
+          alt=""
+          class="flora flora-gift-r"
+          data-parallax="-0.3"
+          data-drift-x="16"
+          data-rotate="24"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/stem-thin-leaf.webp"
+          alt=""
+          class="flora flora-gift-l"
+          data-parallax="0.28"
+          data-drift-x="-14"
+          data-rotate="-18"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/fl-cream-rose.webp"
+          alt=""
+          class="flora flora-gift-bl"
+          data-parallax="-0.25"
+          data-rotate="-22"
+          data-bloom="true"
+        />
+
+        <div class="section-head reveal">
+          <img src="assets-web/bow-3.webp" alt="" class="head-bow bow-wide" data-parallax="-0.06" />
+          <p class="eyebrow">Tanda Kasih</p>
+          <h2 class="section-title">Amplop Digital</h2>
+          <p class="section-desc">
+            Doa restu Anda merupakan karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya secara digital.
+          </p>
+        </div>
+
+        <div class="cta-row reveal">
+          <button class="btn-primary" id="toggleGiftBtn" type="button" aria-expanded="false" aria-controls="giftPanel">
+            <span>Kirim Hadiah</span>
+          </button>
+        </div>
+
+        <div class="gift-panel" id="giftPanel" hidden>
+          <div class="gift-card-wrap">
+            <div class="gift-list" id="giftList">
+              <!-- Populated from CONFIG.gifts -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: RSVP & UCAPAN DOA -->
+      <section class="section rsvp-section" id="rsvp">
+        <img
+          src="assets-web/stem-dusty.webp"
+          alt=""
+          class="flora flora-rsvp-l"
+          data-parallax="0.3"
+          data-drift-x="-16"
+          data-rotate="-16"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/fl-pink-rosebud.webp"
+          alt=""
+          class="flora flora-rsvp-r"
+          data-parallax="-0.32"
+          data-drift-x="14"
+          data-rotate="24"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/fl-blue-poppy.webp"
+          alt=""
+          class="flora flora-rsvp-tr"
+          data-parallax="-0.26"
+          data-rotate="-22"
+          data-bloom="true"
+        />
+
+        <div class="section-head reveal">
+          <p class="eyebrow">Konfirmasi Kehadiran</p>
+          <h2 class="section-title">RSVP &amp; Doa</h2>
+          <p class="section-desc">Merupakan suatu kehormatan apabila Anda berkenan hadir dan memberikan doa restu.</p>
+        </div>
+
+        <form class="rsvp-form reveal" id="rsvpForm" novalidate>
+          <label class="field">
+            <span>Nama Anda</span>
+            <input type="text" id="rsvpName" placeholder="Contoh: Rina Wijaya" required maxlength="60" />
+          </label>
+
+          <fieldset class="field">
+            <legend>Konfirmasi Kehadiran</legend>
+            <div class="choice-row">
+              <label class="choice-chip"><input type="radio" name="attendance" value="Hadir" checked /><span>Hadir</span></label>
+              <label class="choice-chip"><input type="radio" name="attendance" value="Masih Ragu" /><span>Masih Ragu</span></label>
+              <label class="choice-chip"><input type="radio" name="attendance" value="Berhalangan" /><span>Berhalangan</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" id="guestCountField">
+            <span>Jumlah Tamu</span>
+            <div class="stepper">
+              <button type="button" id="decGuest" aria-label="Kurangi tamu">−</button>
+              <output id="guestCountVal">1</output>
+              <button type="button" id="incGuest" aria-label="Tambah tamu">+</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Ucapan &amp; Doa</span>
+            <textarea id="rsvpWish" rows="3" placeholder="Tuliskan doa dan harapan terbaik Anda..." required maxlength="360"></textarea>
+          </label>
+
+          <button type="submit" class="btn-primary full">Kirim Konfirmasi &amp; Doa</button>
+        </form>
+
+        <!-- Stats summary -->
+        <div class="rsvp-stats reveal" id="rsvpStats">
+          <div><strong id="statHadir">0</strong><span>Hadir</span></div>
+          <div><strong id="statRagu">0</strong><span>Ragu</span></div>
+          <div><strong id="statAbsen">0</strong><span>Berhalangan</span></div>
+        </div>
+
+        <!-- Wishes feed -->
+        <div class="wishes-list reveal" id="wishesList" aria-live="polite"></div>
+      </section>
+
+      <!-- SECTION 10: PENUTUP -->
+      <section class="section closing-section" id="closing">
+        <img
+          src="assets-web/fl-pink-bud.webp"
+          alt=""
+          class="flora flora-close-tl"
+          data-parallax="-0.28"
+          data-drift-x="-14"
+          data-rotate="-20"
+          data-bloom="true"
+        />
+        <img
+          src="assets-web/fl-forgetmenot.webp"
+          alt=""
+          class="flora flora-close-tr"
+          data-parallax="0.28"
+          data-drift-x="14"
+          data-rotate="20"
+          data-bloom="true"
+        />
+        <div class="closing-wreath-wrap" data-parallax="-0.12" data-rotate="18">
+          <img src="assets-web/arr-5.webp" alt="Karangan bunga penutup" class="closing-wreath" />
+          <div class="closing-monogram">
+            <span data-bind="monogram">B &amp; D</span>
+          </div>
+        </div>
+
+        <p class="closing-text reveal">
+          Atas kehadiran serta doa restu yang telah diberikan, kami mengucapkan terima kasih yang sebesar-besarnya.
+        </p>
+        <p class="eyebrow reveal">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <h2 class="closing-names reveal">
+          <span data-bind="brideShort">Bubu</span> &amp; <span data-bind="groomShort">Dudu</span>
+        </h2>
+        <p class="closing-family reveal">Beserta seluruh keluarga besar</p>
+
+        <button class="btn-outline back-top" id="backToTop" type="button">
+          ↑ Kembali ke Atas
+        </button>
+
+        <footer class="footer-credit">
+          <span>Colourful Meadow · Undangan Digital</span>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Floating Audio Control -->
+    <button class="audio-btn" id="audioToggle" type="button" aria-label="Putar atau hentikan musik" title="Musik">
+      <span class="audio-rings"></span>
+      <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    </button>
+
+    <!-- Gallery Lightbox Modal -->
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau Galeri">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup">×</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption id="lightboxCap"></figcaption>
+      </figure>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
