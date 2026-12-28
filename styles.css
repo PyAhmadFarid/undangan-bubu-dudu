@@ -970,41 +970,80 @@ body.locked .invite-main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.38rem;
   text-decoration: none;
-  color: var(--ink-soft);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  background: rgba(255, 252, 246, 0.82);
-  padding: 0.42rem 0.95rem 0.3rem;
+  color: var(--sage-deep);
+  background: rgba(255, 252, 246, 0.88);
+  border: 1px solid rgba(127, 150, 117, 0.32);
+  padding: 0.62rem 1.05rem 0.52rem;
   border-radius: 999px;
   margin-top: 1.35rem;
   z-index: 6;
+  box-shadow: 0 8px 20px rgba(72, 56, 38, 0.07);
+  animation: cueFloat 2.8s ease-in-out infinite;
 }
 
-.scroll-cue-line {
-  width: 1px;
-  height: 30px;
-  background: rgba(127, 150, 117, 0.35);
-  position: relative;
-  overflow: hidden;
+.scroll-cue-label {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
-.scroll-cue-line i {
-  position: absolute;
-  top: -12px;
-  left: -2px;
-  width: 5px;
-  height: 12px;
-  border-radius: 99px;
+
+/* Tactile gliding capsule dot (pure GPU transform) */
+.scroll-mouse {
+  width: 18px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(127, 150, 117, 0.65);
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.scroll-mouse i {
+  display: block;
+  width: 3.5px;
+  height: 6px;
+  border-radius: 999px;
   background: var(--rose);
-  animation: scrollDrop 1.8s ease-in-out infinite;
+  animation: cueDot 1.75s cubic-bezier(0.45, 0, 0.2, 1) infinite;
 }
 
-@keyframes scrollDrop {
+/* Rippling double chevrons */
+.scroll-chevrons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -0.15rem;
+  gap: 0;
+  color: var(--sage);
+}
+
+.scroll-chevrons svg:first-child {
+  animation: cueChevron 1.6s ease-in-out infinite;
+}
+.scroll-chevrons svg:last-child {
+  margin-top: -2px;
+  animation: cueChevron 1.6s ease-in-out 0.22s infinite;
+}
+
+@keyframes cueFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+@keyframes cueDot {
   0%   { transform: translateY(0); opacity: 0; }
-  30%  { opacity: 1; }
-  100% { transform: translateY(42px); opacity: 0; }
+  20%  { opacity: 1; }
+  75%  { transform: translateY(11px); opacity: 0.9; }
+  100% { transform: translateY(13px); opacity: 0; }
+}
+
+@keyframes cueChevron {
+  0%, 100% { transform: translateY(-1px); opacity: 0.3; }
+  50%      { transform: translateY(3px); opacity: 1; }
 }
 
 /* =========================================================
@@ -2390,7 +2429,7 @@ body.locked .invite-main {
 /* Accessibility: respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .wing-flap, .bee-buzz, .cover-corner, .cover-wreath, .cover-bf, .scroll-cue-line i {
+  .wing-flap, .bee-buzz, .cover-corner, .cover-wreath, .cover-bf, .scroll-cue, .scroll-mouse i, .scroll-chevrons svg {
     animation: none !important;
   }
   .reveal {
