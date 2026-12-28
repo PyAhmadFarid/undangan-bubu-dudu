@@ -32,6 +32,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -51,6 +52,77 @@ body {
   justify-content: center;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Keep form inputs cleanly selectable & editable */
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* Lightweight Preloader Curtain */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--shell-max);
+  height: 100svh;
+  background: #fbf7f0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s ease;
+}
+.preloader.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+.preloader-mono {
+  font-family: var(--font-script);
+  font-size: 3.1rem;
+  color: var(--ink);
+  line-height: 1;
+}
+.preloader-track {
+  width: 150px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: rgba(127, 150, 117, 0.22);
+  overflow: hidden;
+}
+.preloader-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0.08);
+  background: linear-gradient(90deg, var(--sage) 0%, var(--rose-soft) 100%);
+  transition: transform 0.25s ease;
+}
+.preloader-text {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
 }
 
 body.locked {
@@ -164,16 +236,15 @@ body.locked .invite-main {
   will-change: transform;
 }
 
-.scroll-progress-bud {
+.scroll-progress-bee {
   position: absolute;
-  top: -7px;
+  top: -8px;
   left: 0;
   width: 24px;
   height: auto;
-  transform: translateX(-50%) rotate(15deg);
+  transform: translate3d(0, 0, 0) translateX(-50%);
   pointer-events: none;
   will-change: transform;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
 }
 
 /* =========================================================

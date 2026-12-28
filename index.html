@@ -28,15 +28,24 @@
 
   <!-- Mobile-first invitation shell -->
   <div class="invite-shell" id="inviteShell">
+    <!-- Lightweight Preloader Curtain so assets appear simultaneously instead of popping one-by-one -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-mono">B &amp; D</span>
+        <div class="preloader-track"><i id="preloaderBar"></i></div>
+        <span class="preloader-text">Menyiapkan undangan…</span>
+      </div>
+    </div>
+
     <!-- Persistent ultra-soft scenic watercolor meadow backdrop -->
     <div class="scenic-bg" aria-hidden="true"></div>
     <!-- Subtle handmade cotton paper grain overlay -->
     <div class="paper-grain" aria-hidden="true"></div>
 
-    <!-- Scroll-driven top progress vine -->
+    <!-- Scroll-driven top progress vine with flying honeybee indicator -->
     <div class="scroll-progress" aria-hidden="true">
       <div class="scroll-progress-fill" id="progressFill"></div>
-      <img src="assets-web/fl-pink-rosebud.webp" alt="" class="scroll-progress-bud" id="progressBud"  decoding="async" />
+      <img src="assets-web/bee-1.webp" alt="" class="scroll-progress-bee" id="progressBud" decoding="async" />
     </div>
 
     <!-- Persistent TRUE 3D butterflies (two-sided hinged left+right wings) & bees gliding with scroll -->

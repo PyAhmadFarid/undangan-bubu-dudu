@@ -1195,11 +1195,15 @@ function updateScrollAnimations(forceInstant = false) {
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
   const progress = clamp(smoothY / maxScroll, 0, 1);
 
-  // 1. Top progress ribbon + traveling rosebud + scenic watercolor background parallax!
+  // 1. Top progress ribbon + flying upright honeybee indicator + scenic watercolor parallax!
   const fill = document.getElementById("progressFill");
-  const bud = document.getElementById("progressBud");
+  const bee = document.getElementById("progressBud");
   if (fill) fill.style.transform = `scaleX(${progress.toFixed(4)})`;
-  if (bud) bud.style.transform = `translate3d(${(progress * shellW).toFixed(1)}px, 0, 0) translateX(-50%) rotate(${(progress * 360).toFixed(1)}deg)`;
+  if (bee) {
+    const hoverY = Math.sin(progress * Math.PI * 18) * 2.5;
+    const tilt = Math.cos(progress * Math.PI * 18) * 6;
+    bee.style.transform = `translate3d(${(progress * shellW).toFixed(1)}px, ${hoverY.toFixed(1)}px, 0) translateX(-50%) rotate(${tilt.toFixed(1)}deg)`;
+  }
 
   const scenicBg = document.querySelector(".scenic-bg");
   if (scenicBg) {
@@ -1281,6 +1285,200 @@ function initScrollRevealAndParallax() {
 }
 
 /* =====================================================================
+   PARALLEL ASSET PRELOADER (so assets appear cleanly together, not 1-by-1)
+   ===================================================================== */
+function runPreloader() {
+  const preloader = document.getElementById("preloader");
+  const bar = document.getElementById("preloaderBar");
+  if (!preloader) return;
+
+  const criticalUrls = new Set([
+    "assets-web/bg-meadow-hero.webp",
+    "assets-web/bg-meadow-soft.webp",
+    "assets-web/arr-1.webp",
+    "assets-web/arr-2.webp",
+    "assets-web/arr-3.webp",
+    "assets-web/arr-4.webp",
+    "assets-web/arr-5.webp",
+    "assets-web/bride-jawa.webp",
+    "assets-web/groom-jawa.webp",
+    "assets-web/bee-1.webp",
+  ]);
+  ["bf1", "bf2", "bf3", "bf4", "bf5", "bf6"].forEach((k) => {
+    criticalUrls.add(`assets-web/${k}-l.webp`);
+    criticalUrls.add(`assets-web/${k}-r.webp`);
+  });
+
+  // Also grab all <img> srcs actually in the DOM so everything warms in parallel
+  document.querySelectorAll("img[src]").forEach((img) => {
+    if (img.src) criticalUrls.add(img.getAttribute("src"));
+  });
+
+  const urls = Array.from(criticalUrls);
+  let loaded = 0;
+  let dismissed = false;
+
+  const finish = () => {
+    if (dismissed) return;
+    dismissed = true;
+    if (bar) bar.style.transform = "scaleX(1)";
+    preloader.classList.add("hide");
+    setTimeout(() => preloader.remove(), 500);
+  };
+
+  // Fast safety timeout (2.6s) so guests on slow networks are never stuck
+  const timer = setTimeout(finish, 2600);
+
+  urls.forEach((src) => {
+    const img = new Image();
+    const done = () => {
+      loaded++;
+      if (bar) bar.style.transform = `scaleX(${Math.max(0.08, loaded / urls.length).toFixed(3)})`;
+      if (loaded >= urls.length) {
+        clearTimeout(timer);
+        finish();
+      }
+    };
+    img.onload = done;
+    img.onerror = done;
+    img.src = src;
+  });
+}
+
+/* =====================================================================
+   TOUCH / CLICK ANYWHERE -> DAINTY 3D BUTTERFLY BURST
+   ===================================================================== */
+function initTapButterflies() {
+  if (prefersReduced) return;
+  let layer = null;
+  let liveCount = 0;
+  const MAX_LIVE = 36;
+  const keys = ["bf1", "bf2", "bf3", "bf4", "bf5", "bf6"];
+
+  const spawnAt = (clientX, clientY) => {
+    if (!layer) {
+      layer = document.getElementById("galleryBfLayer");
+      if (!layer) {
+        layer = document.createElement("div");
+        layer.id = "galleryBfLayer";
+        layer.className = "gallery-bf-layer";
+        layer.setAttribute("aria-hidden", "true");
+        document.body.appendChild(layer);
+      }
+    }
+
+    const available = MAX_LIVE - liveCount;
+    if (available <= 0) return;
+    const count = Math.min(available, 9);
+    liveCount += count;
+
+    const start = performance.now();
+    const items = [];
+
+    for (let i = 0; i < count; i++) {
+      const key = keys[(i + Math.floor(Math.random() * 6)) % keys.length];
+      const meta = SPRITE_META[key];
+      const size = 18 + Math.random() * 14;
+
+      const el = document.createElement("div");
+      el.className = "burst-bf bf-3d";
+      el.style.width = `${size.toFixed(0)}px`;
+      const rig = document.createElement("div");
+      rig.className = "bf-rig";
+      const wingL = document.createElement("img");
+      wingL.className = "wing wing-l";
+      wingL.src = meta.left;
+      wingL.alt = "";
+      const wingR = document.createElement("img");
+      wingR.className = "wing wing-r";
+      wingR.src = meta.right;
+      wingR.alt = "";
+      rig.appendChild(wingL);
+      rig.appendChild(wingR);
+      el.appendChild(rig);
+      layer.appendChild(el);
+
+      const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
+      const speed = 120 + Math.random() * 165;
+      items.push({
+        el,
+        wingL,
+        wingR,
+        meta,
+        delay: i * 0.03,
+        duration: 1.55 + Math.random() * 0.65,
+        x0: clientX + (Math.random() - 0.5) * 18,
+        y0: clientY + (Math.random() - 0.5) * 18,
+        vx0: Math.cos(ang) * speed,
+        vy0: Math.sin(ang) * speed - 45,
+        curveAmp: (Math.random() - 0.5) * 90,
+        waveAmp: 10 + Math.random() * 16,
+        waveFreq: 2.6 + Math.random() * 1.8,
+        flapFreq: 5.8 + Math.random() * 2.6,
+        phase: Math.random() * Math.PI * 2,
+        prevX: null,
+        prevY: null,
+      });
+    }
+
+    const step = (now) => {
+      const elapsed = (now - start) / 1000;
+      let alive = 0;
+
+      for (let i = 0; i < items.length; i++) {
+        const b = items[i];
+        if (b.done) continue;
+        const tRaw = elapsed - b.delay;
+        if (tRaw < 0) {
+          b.el.style.opacity = "0";
+          alive++;
+          continue;
+        }
+        const p = tRaw / b.duration;
+        if (p >= 1) {
+          b.el.remove();
+          b.done = true;
+          liveCount = Math.max(0, liveCount - 1);
+          continue;
+        }
+        alive++;
+
+        const easeOut = 1 - Math.pow(1 - p, 2);
+        const x = b.x0 + b.vx0 * easeOut + Math.pow(p, 2) * b.curveAmp + Math.sin(p * Math.PI * b.waveFreq + b.phase) * b.waveAmp;
+        const y = b.y0 + b.vy0 * easeOut + Math.cos(p * Math.PI * b.waveFreq * 0.7 + b.phase) * 8;
+        const vx = b.prevX === null ? b.vx0 : x - b.prevX;
+        const vy = b.prevY === null ? b.vy0 : y - b.prevY;
+        b.prevX = x;
+        b.prevY = y;
+
+        const flapCycle = (Math.sin(elapsed * b.flapFreq + b.phase) + 1) * 0.5;
+        const liftScale = apply3DWingFlap(b.wingL, b.wingR, flapCycle, false);
+        const outerRot = (Math.atan2(vy, vx) * 180) / Math.PI - b.meta.headDeg;
+
+        const scale = clamp(p / 0.14, 0.35, 1) * liftScale;
+        const fadeIn = clamp(p / 0.1);
+        const fadeOut = clamp((1 - p) / 0.35);
+
+        b.el.style.opacity = (fadeIn * fadeOut * 0.94).toFixed(3);
+        b.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${outerRot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+      }
+
+      if (alive > 0) requestAnimationFrame(step);
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  document.addEventListener("pointerdown", (e) => {
+    const tag = e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    // Skip duplicate burst when tapping gallery cards (they already have their own gentle burst)
+    if (e.target.closest && e.target.closest(".gallery-card")) return;
+    spawnAt(e.clientX, e.clientY);
+  }, { passive: true });
+}
+
+/* =====================================================================
    BOOTSTRAP
    ===================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
@@ -1290,4 +1488,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initModalsAndToggles();
   initRsvp();
   initScrollRevealAndParallax();
+  initTapButterflies();
+  runPreloader();
 });
