@@ -43,13 +43,13 @@ const CONFIG = {
   // Opsional: isi URL/path file MP3 Anda. Jika kosong, musik kotak-musik lembut dimainkan otomatis lewat Web Audio.
   musicUrl: "",
 
-  // Galeri: ganti `src` dengan foto prewedding Anda dan set `isPhoto: true`
+  // Galeri Momen: foto asli pasangan
   gallery: [
-    { src: "assets-web/arr-1.webp", caption: "Taman Pagi yang Hangat", isPhoto: false },
-    { src: "assets-web/arr-2.webp", caption: "Awal Cerita Berdua", isPhoto: false },
-    { src: "assets-web/arr-3.webp", caption: "Bunga & Janji Kecil", isPhoto: false, wide: true },
-    { src: "assets-web/fl-pink-peony.webp", caption: "Langkah Menuju Selamanya", isPhoto: false },
-    { src: "assets-web/arr-4.webp", caption: "Doa di Balik Pita", isPhoto: false },
+    { src: "assets-web/gal-1.webp", caption: "Momen Bahagia Bersama", isPhoto: true, wide: true },
+    { src: "assets-web/gal-2.webp", caption: "Tawa Kecil Berdua", isPhoto: true },
+    { src: "assets-web/gal-3.webp", caption: "Cerita di Gubuk Taman", isPhoto: true },
+    { src: "assets-web/gal-4.webp", caption: "Melangkah Seiring", isPhoto: true },
+    { src: "assets-web/gal-5.webp", caption: "Langkah di Antara Hutan", isPhoto: true },
   ],
 
   gifts: [
